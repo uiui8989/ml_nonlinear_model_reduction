@@ -1,0 +1,52 @@
+[
+  {
+    "kernel": "rbf",
+    "centered_kernel_change_l2": 0.021924793977105377,
+    "reconstructed_move_l2": 0.00505170131652493,
+    "projection_residual": 1.474514954580286e-17,
+    "method": "kpca",
+    "image_id": 157,
+    "split": 0,
+    "angle": 10,
+    "condition": "primary",
+    "selection": "correct to wrong and escaped"
+  },
+  {
+    "weighting": "binary",
+    "n_input_neighbors_replaced": 7,
+    "retained_weight_change_l1": 0.0,
+    "reconstructed_move_l2": 0.00040873316007319265,
+    "projection_residual": 8.292552051274917e-19,
+    "method": "le",
+    "image_id": 363,
+    "split": 0,
+    "angle": 10,
+    "condition": "primary",
+    "selection": "correct to wrong and escaped"
+  },
+  {
+    "n_input_neighbors_replaced": 4,
+    "geodesic_profile_change_rms": 4.633608032240327,
+    "reconstructed_move_l2": 6.427284495732888,
+    "projection_residual": 1.0395861869767154e-14,
+    "method": "isomap",
+    "image_id": 766,
+    "split": 0,
+    "angle": 10,
+    "condition": "primary",
+    "selection": "correct to wrong and escaped"
+  },
+  {
+    "n_input_neighbors_replaced": 3,
+    "edge_weight_change_l1": 3.5314817428588867,
+    "strongest_destination_training_index": 840,
+    "fit_seed": 0,
+    "transform_seed": 42,
+    "method": "umap",
+    "image_id": 1134,
+    "split": 0,
+    "angle": 10,
+    "condition": "primary",
+    "selection": "correct to wrong and escaped"
+  }
+]

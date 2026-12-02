@@ -1,0 +1,46 @@
+sigma,split,method,condition,params,clean_transform_max_l2,clean_prediction_disagreements,graph_components,graph_repaired,tau,n_neighbors,n_components,metric,min_dist,random_state,transform_seed,n_jobs,init,n_epochs,spread,negative_sample_rate,learning_rate,compatibility_layout
+93.6123868420072,0,kpca,primary,"{""kernel"": ""rbf"", ""sigma_factor"": 10.0}",0.0,0,,,,,,,,,,,,,,,,
+,0,le,primary,"{""n_neighbors"": 12, ""weighting"": ""binary""}",0.0,0,1.0,False,,,,,,,,,,,,,,
+,0,isomap,primary,"{""n_neighbors"": 5}",0.0,0,1.0,False,,,,,,,,,,,,,,
+,0,umap,primary,"{""n_neighbors"": 5}",0.0,0,,,,5.0,2.0,euclidean,0.1,0.0,42.0,1.0,spectral,,1.0,5.0,1.0,True
+,0,le,alternate_graph_weight,"{""n_neighbors"": 12, ""weighting"": ""gaussian""}",0.0,0,1.0,False,5.562291018853683,,,,,,,,,,,,,
+85.81104282846255,0,kpca,blur,"{""kernel"": ""rbf"", ""sigma_factor"": 10.0}",0.0,0,,,,,,,,,,,,,,,,
+,0,le,blur,"{""n_neighbors"": 12, ""weighting"": ""binary""}",0.0,0,1.0,False,,,,,,,,,,,,,,
+,0,isomap,blur,"{""n_neighbors"": 5}",0.0,0,1.0,False,,,,,,,,,,,,,,
+,0,umap,blur,"{""n_neighbors"": 5}",0.0,0,,,,5.0,2.0,euclidean,0.1,0.0,42.0,1.0,spectral,,1.0,5.0,1.0,True
+92.36272607530209,1,kpca,primary,"{""kernel"": ""rbf"", ""sigma_factor"": 10.0}",0.0,0,,,,,,,,,,,,,,,,
+,1,le,primary,"{""n_neighbors"": 12, ""weighting"": ""binary""}",0.0,0,1.0,False,,,,,,,,,,,,,,
+,1,isomap,primary,"{""n_neighbors"": 5}",0.0,0,1.0,False,,,,,,,,,,,,,,
+,1,umap,primary,"{""n_neighbors"": 5}",0.0,0,,,,5.0,2.0,euclidean,0.1,0.0,42.0,1.0,spectral,,1.0,5.0,1.0,True
+,1,le,alternate_graph_weight,"{""n_neighbors"": 12, ""weighting"": ""gaussian""}",0.0,0,1.0,False,5.4882664725549555,,,,,,,,,,,,,
+84.55451172012448,1,kpca,blur,"{""kernel"": ""rbf"", ""sigma_factor"": 10.0}",0.0,0,,,,,,,,,,,,,,,,
+,1,le,blur,"{""n_neighbors"": 12, ""weighting"": ""binary""}",0.0,0,1.0,False,,,,,,,,,,,,,,
+,1,isomap,blur,"{""n_neighbors"": 5}",0.0,0,1.0,False,,,,,,,,,,,,,,
+,1,umap,blur,"{""n_neighbors"": 5}",0.0,0,,,,5.0,2.0,euclidean,0.1,0.0,42.0,1.0,spectral,,1.0,5.0,1.0,True
+93.34780387238129,2,kpca,primary,"{""kernel"": ""rbf"", ""sigma_factor"": 10.0}",0.0,0,,,,,,,,,,,,,,,,
+,2,le,primary,"{""n_neighbors"": 12, ""weighting"": ""binary""}",0.0,0,1.0,False,,,,,,,,,,,,,,
+,2,isomap,primary,"{""n_neighbors"": 5}",0.0,0,1.0,False,,,,,,,,,,,,,,
+,2,umap,primary,"{""n_neighbors"": 5}",0.0,0,,,,5.0,2.0,euclidean,0.1,0.0,42.0,1.0,spectral,,1.0,5.0,1.0,True
+,2,le,alternate_graph_weight,"{""n_neighbors"": 12, ""weighting"": ""gaussian""}",0.0,0,1.0,False,5.556464415778924,,,,,,,,,,,,,
+85.6154820779675,2,kpca,blur,"{""kernel"": ""rbf"", ""sigma_factor"": 10.0}",0.0,0,,,,,,,,,,,,,,,,
+,2,le,blur,"{""n_neighbors"": 12, ""weighting"": ""binary""}",0.0,0,1.0,False,,,,,,,,,,,,,,
+,2,isomap,blur,"{""n_neighbors"": 5}",0.0,0,1.0,False,,,,,,,,,,,,,,
+,2,umap,blur,"{""n_neighbors"": 5}",0.0,0,,,,5.0,2.0,euclidean,0.1,0.0,42.0,1.0,spectral,,1.0,5.0,1.0,True
+92.85341137284263,3,kpca,primary,"{""kernel"": ""rbf"", ""sigma_factor"": 10.0}",0.0,0,,,,,,,,,,,,,,,,
+,3,le,primary,"{""n_neighbors"": 12, ""weighting"": ""binary""}",0.0,0,1.0,False,,,,,,,,,,,,,,
+,3,isomap,primary,"{""n_neighbors"": 5}",0.0,0,1.0,False,,,,,,,,,,,,,,
+,3,umap,primary,"{""n_neighbors"": 5}",0.0,0,,,,5.0,2.0,euclidean,0.1,0.0,42.0,1.0,spectral,,1.0,5.0,1.0,True
+,3,le,alternate_graph_weight,"{""n_neighbors"": 12, ""weighting"": ""gaussian""}",0.0,0,1.0,False,5.545073230815607,,,,,,,,,,,,,
+85.06324309842046,3,kpca,blur,"{""kernel"": ""rbf"", ""sigma_factor"": 10.0}",0.0,0,,,,,,,,,,,,,,,,
+,3,le,blur,"{""n_neighbors"": 12, ""weighting"": ""binary""}",0.0,0,1.0,False,,,,,,,,,,,,,,
+,3,isomap,blur,"{""n_neighbors"": 5}",0.0,0,1.0,False,,,,,,,,,,,,,,
+,3,umap,blur,"{""n_neighbors"": 5}",0.0,0,,,,5.0,2.0,euclidean,0.1,0.0,42.0,1.0,spectral,,1.0,5.0,1.0,True
+92.53078040139513,4,kpca,primary,"{""kernel"": ""rbf"", ""sigma_factor"": 10.0}",0.0,0,,,,,,,,,,,,,,,,
+,4,le,primary,"{""n_neighbors"": 12, ""weighting"": ""binary""}",0.0,0,1.0,False,,,,,,,,,,,,,,
+,4,isomap,primary,"{""n_neighbors"": 5}",0.0,0,1.0,False,,,,,,,,,,,,,,
+,4,umap,primary,"{""n_neighbors"": 5}",0.0,0,,,,5.0,2.0,euclidean,0.1,0.0,42.0,1.0,spectral,,1.0,5.0,1.0,True
+,4,le,alternate_graph_weight,"{""n_neighbors"": 12, ""weighting"": ""gaussian""}",0.0,0,1.0,False,5.579663682793907,,,,,,,,,,,,,
+84.64780006395137,4,kpca,blur,"{""kernel"": ""rbf"", ""sigma_factor"": 10.0}",0.0,0,,,,,,,,,,,,,,,,
+,4,le,blur,"{""n_neighbors"": 12, ""weighting"": ""binary""}",0.0,0,1.0,False,,,,,,,,,,,,,,
+,4,isomap,blur,"{""n_neighbors"": 5}",0.0,0,1.0,False,,,,,,,,,,,,,,
+,4,umap,blur,"{""n_neighbors"": 5}",0.0,0,,,,5.0,2.0,euclidean,0.1,0.0,42.0,1.0,spectral,,1.0,5.0,1.0,True
