@@ -1,0 +1,3 @@
+condition,n,valid,escape_n,escape_correct_n,escape_loss_n,stay_correct_n,stay_loss_n,escape_rate,loss_escaped,loss_stayed,weighting
+primary,10000,10000,8178,5429,1204,1343,118,0.8178,0.2217719653711549,0.08786299329858525,binary
+alternate_graph_weight,10000,10000,8187,5581,1163,1336,106,0.8187,0.20838559397957354,0.07934131736526946,gaussian
