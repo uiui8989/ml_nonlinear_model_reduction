@@ -1,0 +1,6 @@
+method,best_q,best_criterion,selected_q,selected_criterion,within_tolerance
+PCA,100,2.39,50,2.72,"[50, 100]"
+kPCA c=10,100,2.38,50,2.7,"[50, 100]"
+LE,5,5.93,5,5.93,[5]
+UMAP,20,10.0,5,10.46,"[5, 10, 20]"
+AE,64,11.06,32,11.26,"[32, 64]"
