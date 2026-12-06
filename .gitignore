@@ -42,3 +42,4 @@ _archive/
 
 # --- RQ4 noise experiment caches (large, rebuilt by the notebooks) ---
 results/rq4_*/cache/
+results/rq4_*/cache_*/
