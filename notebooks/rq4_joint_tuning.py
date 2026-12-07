@@ -222,6 +222,112 @@ def run_all(methods=("pca", "kpca", "le", "ae", "umap"), n_workers=None):
         for _ in pool.imap_unordered(_worker, todo): pass
 
 
+# ---------------------------------------------------------------------------- one-time test
+TEST_CACHE = OUT / "cache_test"
+AE_TEST_SEEDS = [0, 1, 2]          # as in rq4_noise_ae_tuning: test averaged over three trainings
+
+
+def test_forms(s):
+    """The test forms of rq4_noise_pca / rq4_noise_methods (angles 1000+s, noise 2000+s)."""
+    D = data(); Xs = D["X"][D["splits"][s].te]; n = len(Xs)
+    phi_form = np.random.default_rng(1000 + s).uniform(-W, W, n // FORM)
+    scan = np.empty((n, 784), dtype=np.float32)
+    for b, a in enumerate(phi_form):
+        scan[b * FORM:(b + 1) * FORM] = render(Xs[b * FORM:(b + 1) * FORM], a)[0]
+    Z = np.random.default_rng(2000 + s).normal(size=scan.shape).astype(np.float32)
+    return phi_form, scan, Z
+
+
+def vote5(Q, R, labels, k=K):
+    """Uniform 5-NN vote in pixel space (ties -> smaller digit; distance ties -> training-row order)."""
+    d = euclidean_distances(Q, R)
+    idx = np.argsort(d, axis=1, kind="stable")[:, :k]
+    return np.stack([(labels[idx] == c).sum(1) for c in range(10)], 1).argmax(1)
+
+
+def selected():
+    import pandas as pd
+    sel = pd.read_csv(OUT / "selected.csv").set_index("method")
+    out = {}
+    for m, r in sel.iterrows():
+        c = next(c for c, sv, qf in candidates(m) if tag(c) == r.selected_config and int(r.selected_q) in sv)
+        out[m] = (c, int(r.selected_q))
+    return out
+
+
+def test_file(s, method, seed=0):
+    return TEST_CACHE / f"split{s}_{method}_seed{seed}.npz"
+
+
+def test_jobs(methods=("pca", "kpca", "le", "ae", "umap")):
+    sel = selected()
+    return [(m, s, seed) for m in methods if m in sel for s in SPLITS
+            for seed in (AE_TEST_SEEDS if m == "ae" else [0]) if not test_file(s, m, seed).exists()]
+
+
+def run_test_job(method, s, seed=0, log=print):
+    """Fit the selected candidate on split s, run the detector on the TEST forms, correct each form with
+    its estimate, and record the angle estimates and pixel 5-NN votes (uncorrected, corrected, true angle)."""
+    c, q = selected()[method]
+    TEST_CACHE.mkdir(parents=True, exist_ok=True)
+    t0 = time.time(); D = data(); sp = D["splits"][s]
+    Xtr, _ = render(D["X"][sp.tr], 0.); Xva, _ = render(D["X"][sp.val], 0.); ytr = D["y"][sp.tr]
+    phi_form, scan, Z = test_forms(s)
+    if method == "ae":
+        mdl = _fit_ae(Xtr, Xva, c, seed=seed)
+    else:
+        mdl = fit(method, c, q if method != "ae" else c["q"], Xtr, Xva)
+    R = np.asarray(mdl.Y)[:, :q]
+    out = dict(phi=phi_form, y=D["y"][sp.te], params=json.dumps(c), q=q)
+    for sd in SIGMAS:
+        noisy = np.clip(scan + sd * Z, 0, 1).astype(np.float32)
+        cand = np.concatenate([render(noisy, -float(a))[0] for a in GRID])
+        E = np.asarray(mdl.transform(cand))[:, :q]
+        sc = np.concatenate([neg_log_rk(E[i:i + 8000], R) for i in range(0, len(E), 8000)])
+        S = form_scores(sc.reshape(len(GRID), -1)); est = GRID[estimate(S)]
+        corrected = np.concatenate([render(noisy[b * FORM:(b + 1) * FORM], -float(a))[0] for b, a in enumerate(est)])
+        oracle = np.concatenate([render(noisy[b * FORM:(b + 1) * FORM], -float(a))[0] for b, a in enumerate(phi_form)])
+        out[f"S|{sd}"] = S.astype(np.float32); out[f"est|{sd}"] = est
+        out[f"pred_corrected|{sd}"] = vote5(corrected, Xtr, ytr).astype(np.int8)
+        out[f"pred_uncorrected|{sd}"] = vote5(noisy, Xtr, ytr).astype(np.int8)
+        out[f"pred_oracle|{sd}"] = vote5(oracle, Xtr, ytr).astype(np.int8)
+    f = test_file(s, method, seed); tmp = f.with_suffix(".tmp.npz"); np.savez_compressed(tmp, **out); tmp.rename(f)
+    log(f"TEST split {s} {method} {tag(c)} q={q} seed={seed}: {time.time() - t0:.0f}s")
+
+
+def _test_worker(job):
+    import os
+    for v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NUMBA_NUM_THREADS"):
+        os.environ.setdefault(v, "1")
+    run_test_job(*job, log=lambda m: print(m, flush=True))
+
+
+def run_test(methods=("pca", "kpca", "le", "ae", "umap"), n_workers=None):
+    import os, multiprocessing as mp
+    todo = test_jobs(methods)
+    n_workers = n_workers or max(1, (os.cpu_count() or 2) - 1)
+    print(f"{len(todo)} test fits to run on {n_workers} workers", flush=True)
+    if not todo: return
+    with mp.get_context("spawn").Pool(n_workers, maxtasksperchild=1) as pool:
+        for _ in pool.imap_unordered(_test_worker, todo): pass
+
+
+def load_test():
+    """Per split, method, seed and sigma: median angle error and pixel 5-NN accuracies."""
+    import pandas as pd
+    rows = []
+    for f in sorted(TEST_CACHE.glob("split*_seed*.npz")):
+        z = np.load(f); s, m, seed = f.stem.split("_"); y = z["y"]
+        for sd in SIGMAS:
+            rows.append(dict(split=int(s[5:]), method=m, seed=int(seed[4:]), sigma=sd, q=int(z["q"]), params=str(z["params"]),
+                             angle_error=float(np.median(np.abs(z[f"est|{sd}"] - z["phi"]))),
+                             acc_uncorrected=float((z[f"pred_uncorrected|{sd}"] == y).mean()),
+                             acc_corrected=float((z[f"pred_corrected|{sd}"] == y).mean()),
+                             acc_true_angle=float((z[f"pred_oracle|{sd}"] == y).mean()),
+                             on_edge=float(np.mean(np.abs(z[f"est|{sd}"]) == GRID.max()))))
+    return pd.DataFrame(rows)
+
+
 def load(method):
     """Long table: split, method, config tag, q, sigma, median angle error of the 100 forms."""
     import pandas as pd
@@ -240,8 +346,12 @@ def load(method):
 
 
 if __name__ == "__main__":
-    # python notebooks/rq4_joint_tuning.py [METHOD ...] [--workers N]
+    # python notebooks/rq4_joint_tuning.py [METHOD ...] [--workers N]          validation fits (tuning)
+    # python notebooks/rq4_joint_tuning.py --test [METHOD ...] [--workers N]   one-time test of selected.csv
     args = sys.argv[1:]; nw = None
     if "--workers" in args:
         i = args.index("--workers"); nw = int(args[i + 1]); del args[i:i + 2]
-    run_all(tuple(args) or ("pca", "kpca", "le", "ae", "umap"), nw)
+    if "--test" in args:
+        args.remove("--test"); run_test(tuple(args) or ("pca", "kpca", "le", "ae", "umap"), nw)
+    else:
+        run_all(tuple(args) or ("pca", "kpca", "le", "ae", "umap"), nw)
