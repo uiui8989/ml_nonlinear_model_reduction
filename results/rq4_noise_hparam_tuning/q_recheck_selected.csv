@@ -1,0 +1,4 @@
+method,setting,previous_q,best_q,selected_q,criterion
+kpca,kernelrbf_sigma_factor3.0,50,100,50,2.68
+le,n_neighbors20_weightinggaussian,5,5,5,5.23
+umap,n_neighbors50,5,10,5,5.59

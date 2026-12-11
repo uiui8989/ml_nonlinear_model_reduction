@@ -1,0 +1,13 @@
+method,q,track,config,params,score,score_mean,score_sd,n_splits
+kpca,2,A,poly p=5,"{""degree"": 5, ""kernel"": ""poly""}",J_A_val,0.1599,0.0037489998666311,5
+le,2,A,binary k=12,"{""n_neighbors"": 12, ""weighting"": ""binary""}",J_A_val,0.20269824439215317,0.004503316565956909,5
+lle,2,A,k=12,"{""n_neighbors"": 12, ""reg"": 0.001}",J_A_val,0.15072138682610314,0.009517502829136444,5
+kpca,10,A,rbf c=10,"{""kernel"": ""rbf"", ""sigma_factor"": 10.0}",J_A_val,0.5384800000000001,0.002679925372095286,5
+le,10,A,gaussian k=80,"{""n_neighbors"": 80, ""weighting"": ""gaussian""}",J_A_val,0.35137889178367904,0.005233119271810993,5
+lle,10,A,k=12,"{""n_neighbors"": 12, ""reg"": 0.001}",J_A_val,0.2535093157487487,0.006957409059664655,5
+kpca,2,B,poly p=3,"{""degree"": 3, ""kernel"": ""poly""}",J_B_val,0.16191108628141496,0.001963116593654707,5
+le,2,B,gaussian k=12,"{""n_neighbors"": 12, ""weighting"": ""gaussian""}",J_B_val,0.19971489885311206,0.0046639020088931156,5
+lle,2,B,k=12,"{""n_neighbors"": 12, ""reg"": 0.001}",J_B_val,0.15604959686846737,0.007717202252682253,5
+kpca,10,B,rbf c=10,"{""kernel"": ""rbf"", ""sigma_factor"": 10.0}",J_B_val,0.5401863951270873,0.005488559922915837,5
+le,10,B,gaussian k=80,"{""n_neighbors"": 80, ""weighting"": ""gaussian""}",J_B_val,0.3627706422325175,0.007217656999159901,5
+lle,10,B,k=12,"{""n_neighbors"": 12, ""reg"": 0.001}",J_B_val,0.2683801701700084,0.007947951948405875,5

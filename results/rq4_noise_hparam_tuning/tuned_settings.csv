@@ -1,0 +1,4 @@
+method,q,params
+kpca,50,"{""kernel"": ""rbf"", ""sigma_factor"": 3.0}"
+le,5,"{""n_neighbors"": 20, ""weighting"": ""gaussian""}"
+umap,5,"{""n_neighbors"": 50}"
